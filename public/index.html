@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coachable Robots</title>
+  <meta name="description" content="Build robots and voice agents, connect them to a shared hub, and coach them. Open projects for makerspace workshops.">
+  <link rel="icon" href="data:,">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f1117; color: #e2e8f0; line-height: 1.55;
+      min-height: 100vh; padding: 3rem 1rem 2rem;
+    }
+    main { max-width: 860px; margin: 0 auto; }
+    header { margin-bottom: 2.5rem; }
+    h1 { font-size: 2.2rem; font-weight: 700; color: #fff; letter-spacing: -0.01em; }
+    .lead { color: #94a3b8; font-size: 1.05rem; margin-top: .6rem; max-width: 40rem; }
+    h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: #64748b;
+         font-weight: 600; margin: 2.25rem 0 .9rem; }
+    .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+    .card {
+      display: flex; flex-direction: column; gap: .45rem;
+      background: #1a1f2e; border: 1px solid #2d3748; border-radius: 10px;
+      padding: 1.15rem 1.2rem; color: inherit; text-decoration: none;
+      transition: border-color .15s, transform .15s;
+    }
+    a.card:hover, a.card:focus-visible { border-color: #60a5fa; transform: translateY(-1px); outline: none; }
+    .card h3 { font-size: 1.05rem; color: #fff; font-weight: 600; }
+    .card p { color: #94a3b8; font-size: .92rem; }
+    .card .go { margin-top: auto; padding-top: .35rem; color: #60a5fa; font-size: .88rem; font-weight: 500; }
+    .steps { list-style: none; counter-reset: s; display: grid; gap: .6rem; }
+    .steps li { counter-increment: s; display: flex; gap: .75rem; align-items: baseline;
+                background: #1a1f2e; border: 1px solid #2d3748; border-radius: 8px; padding: .7rem .9rem; }
+    .steps li::before { content: counter(s); flex: none; width: 1.5rem; height: 1.5rem; border-radius: 50%;
+                        background: #1e3a5f; color: #93c5fd; font-size: .8rem; font-weight: 700;
+                        display: inline-flex; align-items: center; justify-content: center; }
+    .steps a, .src a, footer a { color: #60a5fa; }
+    .src { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; font-size: .92rem; }
+    footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #1f2937; color: #64748b; font-size: .85rem; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Coachable Robots</h1>
+    <p class="lead">Build a robot or a voice agent, connect it to a shared hub, and teach it what to do.
+      Open projects for makerspace workshops.</p>
+  </header>
+
+  <h2>Start here</h2>
+  <div class="cards">
+    <a class="card" href="https://coglet.coachablerobots.org/">
+      <h3>Coglet</h3>
+      <p>A small voice robot on an ESP32. Flash it from the browser, wire it, calibrate it, and connect it to the hub.</p>
+      <span class="go">Build and flash a Coglet →</span>
+    </a>
+    <a class="card" href="https://github.com/ricklon/agent-hub/blob/main/docs/robot-build-night.md">
+      <h3>Bring your own robot</h3>
+      <p>Give any robot tools the hub's AI can call. One Python file; pair it with a code, then drive it from the dashboard.</p>
+      <span class="go">Robot build guide →</span>
+    </a>
+    <a class="card" href="https://admin.foofab.net/">
+      <h3>Hub dashboard</h3>
+      <p>For workshop members: your robots and voice boards, their conversations, personas and tools. Members sign in when asked.</p>
+      <span class="go">Open the dashboard →</span>
+    </a>
+    <a class="card" href="https://github.com/ricklon/coachable-robots">
+      <h3>Coach a robot arm</h3>
+      <p>Teach an SO-ARM101 arm a task by demonstrating it with an Xbox controller, then let it repeat the task on its own.</p>
+      <span class="go">Arm project →</span>
+    </a>
+  </div>
+
+  <h2>How a workshop goes</h2>
+  <ol class="steps">
+    <li><span>Build a Coglet or bring a robot, and <a href="https://coglet.coachablerobots.org/flash">flash it</a> or run the robot script.</span></li>
+    <li><span>Connect it to the hub, then type the code it shows into <strong>Add device</strong> on the dashboard. It's yours from then on.</span></li>
+    <li><span>Give it a persona, try its tools from the dashboard, and talk to it.</span></li>
+  </ol>
+
+  <h2>Source</h2>
+  <div class="src">
+    <a href="https://github.com/ricklon/agent-hub">agent-hub</a>
+    <a href="https://github.com/ricklon/coglet">coglet</a>
+    <a href="https://github.com/ricklon/xiaozhi-esp32">xiaozhi-esp32 (fork)</a>
+    <a href="https://github.com/ricklon/coachable-robots">coachable-robots</a>
+  </div>
+
+  <footer>Coachable Robots · open source on <a href="https://github.com/ricklon">GitHub</a></footer>
+</main>
+</body>
+</html>
