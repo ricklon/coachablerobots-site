@@ -15,6 +15,9 @@ npx wrangler deploy     # publish (needs `wrangler login` on the right account)
 
 ## Brand kit
 
+Pushes to `main` deploy through GitHub Actions (`.github/workflows/deploy.yml`,
+secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`).
+
 `public/brand/` is the canonical Coachable Robots design kit (`cr.css`,
 `theme.js`, `fonts/`, `DESIGN.md`), served at https://coachablerobots.org/brand/.
 Other projects copy it rather than hotlinking. A copy also lives in the
