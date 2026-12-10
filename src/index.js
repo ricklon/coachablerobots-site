@@ -1,5 +1,5 @@
 // coachablerobots.org serves the start page. Every other name this Worker is
-// attached to (the .com and the www names) redirects there permanently,
+// attached to (the .com, the .net and the www names) redirects there permanently,
 // keeping the path and query, so coachablerobots.com/x lands on .org/x.
 const HOME = "coachablerobots.org";
 

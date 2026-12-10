@@ -16,6 +16,8 @@
     { "pattern": "coachablerobots.org", "custom_domain": true },
     { "pattern": "www.coachablerobots.org", "custom_domain": true },
     { "pattern": "coachablerobots.com", "custom_domain": true },
-    { "pattern": "www.coachablerobots.com", "custom_domain": true }
+    { "pattern": "www.coachablerobots.com", "custom_domain": true },
+    { "pattern": "coachablerobots.net", "custom_domain": true },
+    { "pattern": "www.coachablerobots.net", "custom_domain": true }
   ]
 }
