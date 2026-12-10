@@ -12,3 +12,11 @@ and serves `public/` for that one. The six custom domains are in
 npx wrangler dev        # local preview
 npx wrangler deploy     # publish (needs `wrangler login` on the right account)
 ```
+
+## Brand kit
+
+`public/brand/` is the canonical Coachable Robots design kit (`cr.css`,
+`theme.js`, `fonts/`, `DESIGN.md`), served at https://coachablerobots.org/brand/.
+Other projects copy it rather than hotlinking. A copy also lives in the
+user-level Claude Code skill `~/.claude/skills/coachable-robots-design/kit/`;
+update that copy when the kit changes.

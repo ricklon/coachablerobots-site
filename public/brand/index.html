@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand kit · Coachable Robots</title>
+<meta name="description" content="The Coachable Robots design kit: colours, type and components shared by every Coachable Robots page and tool.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="cr.css">
+<script src="theme.js" defer></script>
+<style>
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:20px}
+.sw div{border:var(--cr-edge);border-radius:12px;overflow:hidden;background:var(--cr-panel)}
+.sw i{display:block;height:56px;border-bottom:2px solid var(--cr-line)}
+.sw p{padding:8px 10px;font-size:13px}
+.sw code{font-size:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:20px;align-items:start}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{display:flex;gap:12px;align-items:center}
+section+section{margin-top:28px}
+.files{margin-top:16px;display:grid;gap:6px}
+</style>
+</head>
+<body>
+<header class="cr-top"><div class="cr-wrap">
+  <a class="cr-logo" href="/"><i aria-hidden="true"></i><span>Coachable Robots</span></a>
+  <nav aria-label="Sections"><a href="#colour">Colour</a><a href="#type">Type</a><a href="#components">Components</a><a href="#use">Use it</a></nav>
+  <button class="cr-mode" id="cr-mode" type="button">Night</button>
+</div><div class="cr-stripe"></div></header>
+
+<main>
+<section class="cr-band"><div class="cr-wrap">
+  <h1>Brand kit</h1>
+  <p class="cr-lead">One look for every Coachable Robots page and tool, taken from the Big Trak toy and the SmartCar operator console. Copy the files into your project and build from these parts. Rules and contrast notes are in <a href="DESIGN.md">DESIGN.md</a>.</p>
+  <div class="row"><a class="cr-btn go" href="cr.css" download>Download cr.css</a><a class="cr-btn key" href="DESIGN.md">Read the guide</a></div>
+</div></section>
+
+<section class="cr-band deep" id="colour"><div class="cr-wrap">
+  <h2>Colour</h2>
+  <p class="cr-lead">Surfaces and text change between day and night; the keypad colours don't. Press Night or Day above to compare.</p>
+  <div class="sw">
+    <div><i style="background:var(--cr-bg)"></i><p>Page<br><code>--cr-bg</code></p></div>
+    <div><i style="background:var(--cr-panel)"></i><p>Panel<br><code>--cr-panel</code></p></div>
+    <div><i style="background:var(--cr-soft)"></i><p>Soft<br><code>--cr-soft</code></p></div>
+    <div><i style="background:var(--cr-deep)"></i><p>Deep<br><code>--cr-deep</code></p></div>
+    <div><i style="background:var(--cr-ink)"></i><p>Text<br><code>--cr-ink</code></p></div>
+    <div><i style="background:var(--cr-mute)"></i><p>Muted<br><code>--cr-mute</code></p></div>
+    <div><i style="background:var(--cr-accent)"></i><p>Accent<br><code>--cr-accent</code></p></div>
+    <div><i style="background:var(--cr-go)"></i><p>Go<br><code>--cr-go</code></p></div>
+    <div><i style="background:var(--cr-blue)"></i><p>Blue<br><code>--cr-blue</code></p></div>
+    <div><i style="background:var(--cr-key)"></i><p>Gold<br><code>--cr-key</code></p></div>
+    <div><i style="background:var(--cr-red)"></i><p>Red<br><code>--cr-red</code></p></div>
+    <div><i style="background:var(--cr-stripe)"></i><p>Stripe<br><code>--cr-stripe</code></p></div>
+  </div>
+</div></section>
+
+<section class="cr-band" id="type"><div class="cr-wrap">
+  <h2>Type</h2>
+  <div class="grid2">
+    <div class="cr-panel"><h1>Heading one</h1><h2 style="margin-top:12px">Heading two</h2><h3 style="margin-top:12px">Heading three</h3><p style="margin-top:12px">Body text in IBM Plex Sans at 16px. Links look <a href="#type">like this</a>. Commands look like <code>!server hub.example.org</code>; keys like <kbd>Esc</kbd>.</p><p class="cr-lead">A lead paragraph sets up a section in muted text, no wider than 62 characters.</p></div>
+    <div class="cr-console" aria-label="Console example"><div><b>coglet-07</b> heard: "is the arm done?"</div><div><b>coglet-07</b> tool call: get_device_status("arm-bench-2")</div><div><em>ok</em> recording episode 25 of 30</div><div>IBM Plex Mono, only for readouts, commands and logs.</div></div>
+  </div>
+</div></section>
+
+<section class="cr-band deep" id="components"><div class="cr-wrap">
+  <h2>Components</h2>
+  <div class="cr-panel" style="margin-top:20px">
+    <h3>Buttons</h3>
+    <div class="row"><button class="cr-btn go" type="button">Flash</button><button class="cr-btn" type="button">Connect</button><button class="cr-btn key" type="button">Calibrate</button><button class="cr-btn stop" type="button">Stop</button><button class="cr-btn sm" type="button">Small</button><button class="cr-btn" type="button" disabled>Disabled</button></div>
+    <h3 style="margin-top:22px">Chips</h3>
+    <div class="row"><span class="cr-chip ok">Online</span><span class="cr-chip">ESP32</span><span class="cr-chip key">Members</span><span class="cr-chip warn">Recording</span></div>
+  </div>
+  <div class="grid2">
+    <div class="cr-panel"><h3>Steps</h3><ol class="steps" style="margin-top:12px"><li><span class="cr-n">1</span>Flash the board from the browser.</li><li><span class="cr-n">2</span>Point it at the hub.</li><li><span class="cr-n">3</span>Type its code into Add device.</li></ol></div>
+    <div class="cr-panel"><h3>Checks</h3><ul class="cr-checks" style="margin-top:12px"><li>Calibration loaded</li><li>Camera and wrist views in sync</li><li class="warn">3 episodes rejected: gripper missed the block</li></ul></div>
+  </div>
+  <div class="cr-cards" style="margin-top:14px">
+    <article class="cr-panel cr-card"><div class="t"><h3>A card</h3><span class="cr-chip">Label</span></div><p>One line saying what this is and why you'd open it.</p><a href="#components">One clear link</a></article>
+    <article class="cr-panel cr-card"><div class="t"><h3>Another card</h3><span class="cr-chip ok">Ready</span></div><p>Cards sit in a grid that wraps on small screens.</p><a href="#components">Go somewhere</a></article>
+  </div>
+</div></section>
+
+<section class="cr-band" id="use"><div class="cr-wrap">
+  <h2>Use it in a project</h2>
+  <p class="cr-lead">Copy the files instead of linking them from here, so workshop tools keep working without internet.</p>
+  <div class="cr-panel files">
+    <div><a href="cr.css"><code>cr.css</code></a> tokens and components</div>
+    <div><a href="theme.js"><code>theme.js</code></a> the day/night key</div>
+    <div><code>fonts/</code> IBM Plex Sans and Mono (<a href="fonts/OFL.txt">SIL Open Font License</a>)</div>
+    <div><a href="DESIGN.md"><code>DESIGN.md</code></a> the rules: colour roles, contrast, components, don'ts</div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="cr-stripe"></div><div class="cr-band" style="padding-block:24px;background:var(--cr-deep)"><div class="cr-wrap"><p style="color:var(--cr-mute);font-size:14px">Coachable Robots brand kit · <a href="/">coachablerobots.org</a></p></div></div></footer>
+</body>
+</html>
