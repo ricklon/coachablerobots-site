@@ -103,6 +103,11 @@ Rules:
 
 ## Day and night
 
+Use `light-dark()` only around colours. Browsers released before 2026
+(Chrome 147 is one) reject it around a gradient or image and drop the whole
+declaration, which left kit pages with no background; build gradients from
+colour tokens instead, as `--cr-grad` does.
+
 Both modes are required. Default to the system setting; the gold **Day/Night**
 key (`theme.js`) overrides it and remembers the choice (`localStorage`
 `cr-theme`). Use `light-dark()` tokens so a component needs no mode-specific
