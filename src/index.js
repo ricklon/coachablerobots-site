@@ -1,3 +1,4 @@
+import { handleJoin } from "./join.js";
 import { handleRequest } from "./request.js";
 
 // coachablerobots.org serves the start page. Every other name this Worker is
@@ -22,6 +23,7 @@ export default {
     const short = SHORT[url.pathname.replace(/\/+$/, "")];
     if (short) return Response.redirect(short, 302);
     if (url.pathname === "/lab/request") return handleRequest(request, env);
+    if (url.pathname === "/join/request") return handleJoin(request, env);
     return env.ASSETS.fetch(request);
   },
 };

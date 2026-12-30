@@ -21,6 +21,15 @@ in Cloudflare Email Routing (`npx wrangler secret put REQUEST_TO`). Nothing is
 stored. To let someone in, add their email to the "Lab guests" policy in
 Cloudflare Access. Tests: `node --test tests/*.test.mjs`.
 
+## Interest list form
+
+`/join/` collects who wants a workshop, a meeting or a lab visit, and when.
+`src/join.js` emails each sign-up, with a subject that starts "Workshop
+interest", "Meeting request" or "Lab visit" so the inbox can be filtered.
+Replies go to the person who signed up. It sends to the `JOIN_TO` secret, or to
+`REQUEST_TO` if that is not set; either must be a verified destination address
+in Email Routing. `/join/?for=meeting` opens the form with that box ticked.
+
 ## Brand kit
 
 Pushes to `main` deploy through GitHub Actions (`.github/workflows/deploy.yml`,

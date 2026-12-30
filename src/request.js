@@ -1,8 +1,9 @@
+// receive() is shared by the site's forms: this one and src/join.js.
 // The "ask for an invitation" form on /lab/. Each request is emailed to the
 // address in the REQUEST_TO secret. Nothing is stored here, and nobody is let
 // in by it: adding a person to the lab's guest list is done by hand.
 const LIMITS = { name: 80, email: 120, why: 1000 };
-const EMAIL = /^[^\s@<>"(),:;\\[\]]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/i;
+export const EMAIL = /^[^\s@<>"(),:;\\[\]]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/i;
 
 const go = (url, page) => Response.redirect(new URL(page, url).toString(), 303);
 
@@ -21,10 +22,15 @@ export function read(form) {
   return { name, email, why };
 }
 
-export async function handleRequest(request, env) {
+/**
+ * Check a posted form and email it, then send the visitor to the form's
+ * sent, busy or problem page. `form.read` returns the tidied answers or null;
+ * `form.message` turns them into the email.
+ */
+export async function receive(request, env, { dir, read, message }) {
   const url = new URL(request.url);
   if (request.method !== "POST")
-    return new Response("Use the form at /lab/", {
+    return new Response(`Use the form at ${dir}/`, {
       status: 405,
       headers: { Allow: "POST" },
     });
@@ -37,27 +43,40 @@ export async function handleRequest(request, env) {
   const visitor = request.headers.get("CF-Connecting-IP") ?? "unknown";
   const limits = await Promise.all([
     env.PER_VISITOR.limit({ key: visitor }),
-    env.EVERYONE.limit({ key: "lab" }),
+    env.EVERYONE.limit({ key: dir.slice(1) }),
   ]);
-  if (limits.some((l) => !l.success)) return go(url, "/lab/busy");
+  if (limits.some((l) => !l.success)) return go(url, `${dir}/busy`);
 
   let form;
   try {
     form = await request.formData();
   } catch {
-    return go(url, "/lab/problem");
+    return go(url, `${dir}/problem`);
   }
   // People never see this box. Programs that fill in everything do.
-  if (form.get("website")) return go(url, "/lab/sent");
-  const ask = read(form);
-  if (!ask) return go(url, "/lab/problem");
+  if (form.get("website")) return go(url, `${dir}/sent`);
+  const answers = read(form);
+  if (!answers) return go(url, `${dir}/problem`);
 
   try {
-    if (!env.REQUEST_TO) throw Error("REQUEST_TO is not set");
-    await env.EMAIL.send({
+    const mail = message(answers, env);
+    if (!mail.to) throw Error("no destination address is set");
+    await env.EMAIL.send({ ...mail, replyTo: answers.email });
+  } catch (error) {
+    // No personal details in the log.
+    console.error(`${dir} form not sent:`, error?.code ?? error?.message);
+    return go(url, `${dir}/problem`);
+  }
+  return go(url, `${dir}/sent`);
+}
+
+export const handleRequest = (request, env) =>
+  receive(request, env, {
+    dir: "/lab",
+    read,
+    message: (ask, env) => ({
       from: { email: "lab@coachablerobots.org", name: "Coachable Robots Lab" },
       to: env.REQUEST_TO,
-      replyTo: ask.email,
       subject: `Lab request from ${ask.name}`,
       text:
         `${ask.name} would like to see the lab.\n\n` +
@@ -65,11 +84,5 @@ export async function handleRequest(request, env) {
         "The name and email are what the sender typed; neither has been checked.\n" +
         'To let them in, add the email to the "Lab guests" policy in Cloudflare\n' +
         "(Zero Trust > Access controls > Policies), then reply to tell them.\n",
-    });
-  } catch (error) {
-    // No personal details in the log.
-    console.error("Lab request not sent:", error?.code ?? error?.message);
-    return go(url, "/lab/problem");
-  }
-  return go(url, "/lab/sent");
-}
+    }),
+  });

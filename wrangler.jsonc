@@ -14,8 +14,9 @@
   },
   // The lab request form (src/request.js). It emails the REQUEST_TO secret:
   //   npx wrangler secret put REQUEST_TO
+  // The interest list (src/join.js) uses JOIN_TO, or REQUEST_TO if that is not set.
   "send_email": [
-    { "name": "EMAIL", "allowed_sender_addresses": ["lab@coachablerobots.org"] }
+    { "name": "EMAIL", "allowed_sender_addresses": ["lab@coachablerobots.org", "hello@coachablerobots.org"] }
   ],
   // At most this many requests a minute, from one visitor and from everyone.
   "ratelimits": [

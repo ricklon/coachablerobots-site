@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join the interest list · Coachable Robots</title>
+<meta name="description" content="Tell us which Coachable Robots workshop, meeting or lab visit you would like, and when works for you.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/brand/cr.css">
+<script src="/brand/theme.js"></script>
+<style>
+main{display:grid;place-items:center;padding:24px 16px 48px}
+.cr-panel{max-width:620px;width:100%}
+h1{font-size:clamp(28px,5vw,36px)}
+.intro{color:var(--cr-mute);margin-top:10px}
+form{display:grid;gap:22px;margin-top:24px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:4px}
+legend,.field{font-weight:700}legend{padding:0;margin-bottom:4px}
+small{font-size:14px;font-weight:400;color:var(--cr-mute)}
+.pick{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}
+.pick input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--cr-go)}
+.field{display:grid;gap:6px}
+.field input,textarea{width:100%;font:inherit;font-weight:400;color:var(--cr-ink);background:var(--cr-bg);border:3px solid var(--cr-line);border-radius:12px;padding:10px 12px;min-height:48px}
+textarea{min-height:100px;resize:vertical}
+.note{font-size:14px;color:var(--cr-mute)}
+.cr-btn{justify-self:start}
+.trap{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<header class="cr-top"><div class="cr-wrap">
+  <a class="cr-logo" href="/"><i aria-hidden="true"></i><span>Coachable Robots™</span></a>
+  <button class="cr-mode" id="cr-mode" type="button">Night</button>
+</div><div class="cr-stripe"></div></header>
+<main><div class="cr-panel">
+  <h1>Tell us what you'd like to do</h1>
+  <p class="intro">We're planning workshops now. Tell us what works for you, and we'll write when there's something that fits.</p>
+  <form method="post" action="/join/request">
+    <fieldset>
+      <legend>What are you interested in? <small>Pick any that fit.</small></legend>
+      <label class="pick"><input type="checkbox" name="interest" value="workshop"> Coming to a workshop</label>
+      <label class="pick"><input type="checkbox" name="interest" value="meeting"> Meeting with you about making a workshop for my group</label>
+      <label class="pick"><input type="checkbox" name="interest" value="lab"> Visiting the lab</label>
+    </fieldset>
+    <fieldset>
+      <legend>When works for you? <small>Pick any that fit.</small></legend>
+      <label class="pick"><input type="checkbox" name="when" value="days"> Weekday daytime</label>
+      <label class="pick"><input type="checkbox" name="when" value="evenings"> Weekday evenings</label>
+      <label class="pick"><input type="checkbox" name="when" value="weekends"> Weekends</label>
+    </fieldset>
+    <fieldset>
+      <legend>How soon?</legend>
+      <label class="pick"><input type="radio" name="soon" value="now"> In the next month or two</label>
+      <label class="pick"><input type="radio" name="soon" value="soon"> In three to six months</label>
+      <label class="pick"><input type="radio" name="soon" value="later"> Later than that</label>
+      <label class="pick"><input type="radio" name="soon" value="posted"> Just keep me posted</label>
+    </fieldset>
+    <label class="field">Your name <input name="name" autocomplete="name" maxlength="80" required></label>
+    <label class="field">Your email <input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+    <label class="field">Your town <input name="town" autocomplete="address-level2" maxlength="80" required></label>
+    <label class="field"><span>If you're asking for a group, who is it? <small>Optional. A library, a school, a makerspace, a homeschool group, a company.</small></span> <input name="group" autocomplete="organization" maxlength="120"></label>
+    <label class="field"><span>What would you like a robot to help with? <small>Optional.</small></span> <textarea name="help" maxlength="1000"></textarea></label>
+    <label class="trap" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
+    <p class="note">If you're under 18, have a parent or guardian sign up for you. Your answers are emailed to Rick Anderson, who runs the project, and used only to reply to you and plan workshops.</p>
+    <button class="cr-btn go" type="submit">Add me to the list</button>
+  </form>
+</div></main>
+<script>
+{
+  // "Start a conversation" on the start page links here with ?for=meeting.
+  const picks=[...document.querySelectorAll('[name=interest]')],want=new URLSearchParams(location.search).get('for');
+  for(const p of picks)if(p.value===want)p.checked=true;
+  // The browser cannot require "at least one box" by itself.
+  const check=()=>picks[0].setCustomValidity(picks.some(p=>p.checked)?'':"Please pick at least one thing you're interested in.");
+  for(const p of picks)p.addEventListener('change',check);
+  addEventListener('pageshow',check);check();
+}
+</script>
+</body>
+</html>
