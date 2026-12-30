@@ -12,6 +12,16 @@
     "run_worker_first": true,
     "not_found_handling": "404-page"
   },
+  // The lab request form (src/request.js). It emails the REQUEST_TO secret:
+  //   npx wrangler secret put REQUEST_TO
+  "send_email": [
+    { "name": "EMAIL", "allowed_sender_addresses": ["lab@coachablerobots.org"] }
+  ],
+  // At most this many requests a minute, from one visitor and from everyone.
+  "ratelimits": [
+    { "name": "PER_VISITOR", "namespace_id": "7301", "simple": { "limit": 3, "period": 60 } },
+    { "name": "EVERYONE", "namespace_id": "7302", "simple": { "limit": 10, "period": 60 } }
+  ],
   "routes": [
     { "pattern": "coachablerobots.org", "custom_domain": true },
     { "pattern": "www.coachablerobots.org", "custom_domain": true },

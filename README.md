@@ -13,6 +13,14 @@ npx wrangler dev        # local preview
 npx wrangler deploy     # publish (needs `wrangler login` on the right account)
 ```
 
+## Lab request form
+
+`/lab/` lets people ask to see the invite-only lab. `src/request.js` emails each
+request to the `REQUEST_TO` secret, which must be a verified destination address
+in Cloudflare Email Routing (`npx wrangler secret put REQUEST_TO`). Nothing is
+stored. To let someone in, add their email to the "Lab guests" policy in
+Cloudflare Access. Tests: `node --test tests/*.test.mjs`.
+
 ## Brand kit
 
 Pushes to `main` deploy through GitHub Actions (`.github/workflows/deploy.yml`,

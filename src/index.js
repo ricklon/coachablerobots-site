@@ -1,3 +1,5 @@
+import { handleRequest } from "./request.js";
+
 // coachablerobots.org serves the start page. Every other name this Worker is
 // attached to (the .com, the .net and the www names) redirects there permanently,
 // keeping the path and query, so coachablerobots.com/x lands on .org/x.
@@ -19,6 +21,7 @@ export default {
     }
     const short = SHORT[url.pathname.replace(/\/+$/, "")];
     if (short) return Response.redirect(short, 302);
+    if (url.pathname === "/lab/request") return handleRequest(request, env);
     return env.ASSETS.fetch(request);
   },
 };
