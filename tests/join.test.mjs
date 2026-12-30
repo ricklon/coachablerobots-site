@@ -67,6 +67,12 @@ test("missing, wrong or oversized answers are not sent", async () => {
   }
 });
 
+test("the workshop formats picked are in the email", async () => {
+  const { sent } = await join({ ...good, format: ["drive", "series", "other"] });
+  assert.match(sent[0].text, /Would come to:\n- Two-hour session.*\n- After-school series.*\n\n/);
+  assert.match((await join(good)).sent[0].text, /Would come to:\nnot given/);
+});
+
 test("timing is optional", async () => {
   const { page } = await join({ ...good, when: [], soon: [] });
   assert.equal(page, "/join/sent");
