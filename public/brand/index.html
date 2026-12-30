@@ -19,13 +19,15 @@
 .steps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .steps li{display:flex;gap:12px;align-items:center}
 section+section{margin-top:28px}
+.logos{gap:28px}
+.logos img[src$=png]{border:var(--cr-edge);border-radius:16px}
 .files{margin-top:16px;display:grid;gap:6px}
 </style>
 </head>
 <body>
 <header class="cr-top"><div class="cr-wrap">
   <a class="cr-logo" href="/"><i aria-hidden="true"></i><span>Coachable Robots™</span></a>
-  <nav aria-label="Sections"><a href="#colour">Colour</a><a href="#type">Type</a><a href="#components">Components</a><a href="#use">Use it</a></nav>
+  <nav aria-label="Sections"><a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#components">Components</a><a href="#use">Use it</a></nav>
   <button class="cr-mode" id="cr-mode" type="button">Night</button>
 </div><div class="cr-stripe"></div></header>
 
@@ -36,7 +38,17 @@ section+section{margin-top:28px}
   <div class="row"><a class="cr-btn go" href="cr.css" download>Download cr.css</a><a class="cr-btn key" href="DESIGN.md">Read the guide</a></div>
 </div></section>
 
-<section class="cr-band deep" id="colour"><div class="cr-wrap">
+<section class="cr-band deep" id="logo"><div class="cr-wrap">
+  <h2>Logo</h2>
+  <p class="cr-lead">A small red key beside a bigger yellow one. The red one is smaller on purpose: 14 to 18. Don't even them up.</p>
+  <div class="row logos">
+    <img src="icons/favicon.svg" width="144" height="144" alt="Logo: a small red key and a bigger yellow key over a yellow, orange and red stripe">
+    <img src="icons/icon-192.png" width="144" height="144" alt="The app icon: the same logo on off-white">
+    <img src="icons/favicon.svg" width="32" height="32" alt="The logo at browser tab size">
+  </div>
+</div></section>
+
+<section class="cr-band" id="colour"><div class="cr-wrap">
   <h2>Colour</h2>
   <p class="cr-lead">Surfaces and text change between day and night; the keypad colours don't. Press Night or Day above to compare.</p>
   <div class="sw">
@@ -55,7 +67,7 @@ section+section{margin-top:28px}
   </div>
 </div></section>
 
-<section class="cr-band" id="type"><div class="cr-wrap">
+<section class="cr-band deep" id="type"><div class="cr-wrap">
   <h2>Type</h2>
   <div class="grid2">
     <div class="cr-panel"><h1>Heading one</h1><h2 style="margin-top:12px">Heading two</h2><h3 style="margin-top:12px">Heading three</h3><p style="margin-top:12px">Body text in IBM Plex Sans at 16px. Links look <a href="#type">like this</a>. Commands look like <code>!server hub.example.org</code>; keys like <kbd>Esc</kbd>.</p><p class="cr-lead">A lead paragraph sets up a section in muted text, no wider than 62 characters.</p></div>
@@ -63,7 +75,7 @@ section+section{margin-top:28px}
   </div>
 </div></section>
 
-<section class="cr-band deep" id="components"><div class="cr-wrap">
+<section class="cr-band" id="components"><div class="cr-wrap">
   <h2>Components</h2>
   <div class="cr-panel" style="margin-top:20px">
     <h3>Buttons</h3>
@@ -81,14 +93,15 @@ section+section{margin-top:28px}
   </div>
 </div></section>
 
-<section class="cr-band" id="use"><div class="cr-wrap">
+<section class="cr-band deep" id="use"><div class="cr-wrap">
   <h2>Use it in a project</h2>
   <p class="cr-lead">Copy the files instead of linking them from here, so workshop tools keep working without internet.</p>
   <div class="cr-panel files">
     <div><a href="cr.css"><code>cr.css</code></a> tokens and components</div>
     <div><a href="theme.js"><code>theme.js</code></a> the day/night key</div>
     <div><code>fonts/</code> IBM Plex Sans and Mono (<a href="fonts/OFL.txt">SIL Open Font License</a>)</div>
-    <div><a href="DESIGN.md"><code>DESIGN.md</code></a> the rules: colour roles, contrast, components, don'ts</div>
+    <div><code>icons/</code> the logo: <a href="icons/favicon.svg" download>SVG</a>, <a href="icons/favicon.ico" download>ICO</a>, app icons at <a href="icons/icon-192.png" download>192</a> and <a href="icons/icon-512.png" download>512</a></div>
+    <div><a href="DESIGN.md"><code>DESIGN.md</code></a> the rules: logo, colour roles, contrast, components, don'ts</div>
   </div>
 </div></section>
 </main>

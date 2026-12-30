@@ -20,6 +20,27 @@ header and over the footer, and chunky keypad buttons in green, blue, gold and
 red. Day mode is the toy's off-white; night mode is its brown. IBM Plex Sans
 everywhere; IBM Plex Mono only for readouts, code, commands and logs.
 
+## Logo
+
+Two keypad keys side by side, a small red one and a bigger yellow one, over
+the three-colour stripe where there's room for it.
+
+- **The red key is smaller than the yellow one, on purpose:** red 14, yellow
+  18, measured to the outside of the black edge. Don't even them up.
+- They touch, and share the same centre line. Red is always on the left.
+- Colours are `--cr-red` and `--cr-key` with a black edge, in both modes.
+- In a page header use `.cr-logo`, which draws the two keys without the stripe.
+  Everywhere else use the files in `icons/`; don't redraw it.
+
+| File | Use for |
+|---|---|
+| `icons/favicon.svg` | Browser tabs, login pages, anywhere it can scale |
+| `icons/favicon.ico` | Older browsers (16, 32 and 48px) |
+| `icons/icon-192.png`, `icons/icon-512.png` | Phone and installed-app icons, on the day page colour |
+
+`tests/logo.test.mjs` in the `coachablerobots-site` repo checks these sizes
+before every publish.
+
 ## Colour
 
 Use the tokens, never raw hex. All are defined in `cr.css` as `--cr-*`.
@@ -115,7 +136,7 @@ CSS. Check every new screen in both modes.
 
 ## Using the kit in a project
 
-1. Copy `cr.css`, `theme.js` and `fonts/` into the project (for example
+1. Copy `cr.css`, `theme.js`, `fonts/` and `icons/` into the project (for example
    `brand/`). Don't hotlink coachablerobots.org: the Coglet flasher and the
    SmartCar dashboard run at workshops with poor or no internet.
 2. Link it: `<link rel="stylesheet" href="brand/cr.css">` and
@@ -132,6 +153,7 @@ and import `cr.css` once, rather than re-typing values.
 
 ## Don't
 
+- Don't make the logo's two keys the same size, or redraw it.
 - Don't add new colours. If something needs one, it's probably a chip or a key.
 - Don't use the stripe as a divider inside content.
 - Don't put text in `--cr-bad` orange, or white text on the old blue/green.
